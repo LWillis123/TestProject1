@@ -44,3 +44,23 @@ public class WorkoutRoutine1 extends WorkoutRoutineSecondary {
 public final WorkoutRoutine newInstance() {
     return new WorkoutRoutine1();
 }
+
+@Override
+public final void clear() {
+    this.createNewRep();
+
+}
+
+@Override
+public final void transferFrom(WorkoutRoutine source) {
+    assert source != null : "Violation of: source is not null";
+    assert source != this : "Violation of: source isn't this";
+    assert source instanceof WorkoutRoutine1 : "Violation of: source is a dynamic type";
+
+    WorkoutRoutine1 localSource = (WorkoutRoutine1) source;
+
+    this.exercises = localSource.exercises;
+    this.currentPosition = localSource.currentPosition;
+
+    localSource.createNewRep();
+}
