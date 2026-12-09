@@ -38,29 +38,75 @@ public class WorkoutRoutine1 extends WorkoutRoutineSecondary {
         this.createNewRep();
     }
 
-}
+    @Override
+    public final WorkoutRoutine newInstance() {
+        return new WorkoutRoutine1();
+    }
 
-@Override
-public final WorkoutRoutine newInstance() {
-    return new WorkoutRoutine1();
-}
+    @Override
+    public final void clear() {
+        this.createNewRep();
 
-@Override
-public final void clear() {
-    this.createNewRep();
+    }
 
-}
+    @Override
+    public final void transferFrom(WorkoutRoutine source) {
+        assert source != null : "Violation of: source is not null";
+        assert source != this : "Violation of: source isn't this";
+        assert source instanceof WorkoutRoutine1 : "Violation of: source is a dynamic type";
 
-@Override
-public final void transferFrom(WorkoutRoutine source) {
-    assert source != null : "Violation of: source is not null";
-    assert source != this : "Violation of: source isn't this";
-    assert source instanceof WorkoutRoutine1 : "Violation of: source is a dynamic type";
+        WorkoutRoutine1 localSource = (WorkoutRoutine1) source;
 
-    WorkoutRoutine1 localSource = (WorkoutRoutine1) source;
+        this.exercises = localSource.exercises;
+        this.currentPosition = localSource.currentPosition;
 
-    this.exercises = localSource.exercises;
-    this.currentPosition = localSource.currentPosition;
+        localSource.createNewRep();
+    }
 
-    localSource.createNewRep();
+    @Override
+    public final int length() {
+        return this.exercises.length();
+    }
+
+    @Override
+    public final int currentPosition() {
+        return this.currentPosition;
+        //instance variable
+    }
+
+    @Override
+    public final void setPosition(int pos) {
+        assert pos >= 0 && pos <= this.exercises
+                .length() : "Violation of: valid position";
+
+        this.currentPosition = pos;
+    }
+
+    @Override
+    public final String exerciseAt(int pos) {
+        assert pos >= 0 && pos < this.exercises
+                .length() : "Violation of: valid position";
+
+        return this.exercises.entry(pos);
+
+    }
+
+    @Override
+    public final void addExercise(int pos, String exercise) {
+        assert pos >= this.currentPosition() && pos <= this.exercises
+                .length() : "Violation of: valid position";
+        assert exercise != null : "Violation of: exercise is not null";
+        assert !exercise.isEmpty() : "Violation of: exercise is not empty";
+
+        this.exercises.add(pos, exercise);
+    }
+
+    @Override
+    public final String removeExercise(int pos) {
+        assert pos >= this.currentPosition() && pos < this.exercises
+                .length() : "Violation of: valid position";
+
+        return this.exercises.remove(pos);
+    }
+
 }
