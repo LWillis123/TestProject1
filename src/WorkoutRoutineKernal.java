@@ -1,5 +1,20 @@
 import components.standard.Standard;
 
+/**
+ * WorkoutRoutine kernel component with methods.
+ *
+ * @mathmodel WorkoutRoutine is modeled by an ordered sequence that has exercise
+ *            names and their current positions
+ *
+ *
+ * @constraint 0 <= currentPosition <= |exercises| every name of the exercises
+ *             are non-null and not empty
+ *
+ * @initially An empty sequence with current position at 0.
+ *
+ *
+ */
+
 public interface WorkoutRoutineKernal extends Standard<WorkoutRoutine> {
 
     /**
