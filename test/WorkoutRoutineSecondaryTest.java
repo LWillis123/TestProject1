@@ -59,4 +59,24 @@ public class WorkoutRoutineSecondaryTest {
         assertEquals(0, routine.currentPosition());
 
     }
+
+    @Test
+    public final void testProgress() {
+        WorkoutRoutine routine = new WorkoutRoutine1();
+        routine.addExercise(0, "Hack Squats");
+
+        assertEquals("Hack Squats", routine.currentExercise());
+
+        routine.advance();
+
+        assertEquals(1, routine.currentPosition());
+        assertEquals(0, routine.remainingExercises());
+        assertEquals(true, routine.isComplete());
+
+        routine.previous();
+
+        assertEquals(0, routine.currentPosition());
+        assertEquals(false, routine.isComplete());
+    }
+
 }
