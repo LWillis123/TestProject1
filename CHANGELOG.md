@@ -10,12 +10,34 @@ the following form: YYYY.0M.0D.
 
 - Fixed an issue where the course URLs dropped the `web-sw1` paths
 
-## [2026.07.06]
+## [2026.12.09]
 
 ### Added
 
-- Added an AGENTS.md file
-- Added simplified DIRECTIONS.md file
+- WorkoutRoutine Kernal and enhanced interfaces for
+the component's behavior
+- Created WorkoutRoutineSecondary for implementing the enhanced methods using kernel methods
+- Implements equals, toString and hashCode what's required
+- WorkoutRoutine1 with sequence
+- implemented kernel and standard methods
+- defined representation convention correspeodence
+- Completed kernel and secondary JUnit Tests
+- Created workout and workoutplanner use cases
+- completed project reflection questions
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### Removed
 
@@ -45,7 +67,7 @@ the following form: YYYY.0M.0D.
 
 ### Updated
 
-- Updated gitignore to exclude more files
+- Changed and corrected my errors and method declarations
 
 ### Fixed
 
