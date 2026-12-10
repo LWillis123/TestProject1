@@ -68,7 +68,7 @@ public class WorkoutRoutine1Test {
 
         assertEquals(3, routine.length());
         assertEquals("Hack Squats", routine.exerciseAt(0));
-        assertEquals("Hip Squats", routine.exerciseAt(1));
+        assertEquals("Hip Thrusts", routine.exerciseAt(1));
         assertEquals("RDLs", routine.exerciseAt(2));
         assertEquals(0, routine.currentPosition());
 

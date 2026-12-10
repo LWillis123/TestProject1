@@ -1,5 +1,34 @@
 # Portfolio Project
 
+WorkoutRoutine Component
+
+WorkoutRoutine is a versatile Java component that organizes exercises as well as track progress throughout a workout.
+
+It can:
+
+Add/remove exercises
+Rearrange current routine exercises
+Track completed and remaining exercises
+Restart a whole workout without removing specific exercises
+
+Use Cases:
+
+Workout.java - Shows completing a workout and being able to track the progress.
+
+WorkoutPlanner.java - Shows you can customize and rearrange a current workout routine.
+
+Testing:
+
+WorkoutRoutine1Test.java - tests both the kernel and Stanard methods
+
+WorkoutRoutineSecondaryTest.java - tests the secondary and object methods
+
+
+
+
+
+
+
 The purpose of this repo is to provide a framework for creating your own
 component in the software sequence discipline. If you were unsure whether
 or not to make your own, consider the following testimonial:
@@ -16,7 +45,7 @@ this, you have the following student's mildly edited testimonial to thank:
 > I recently heard that you were considering removing the portfolio project
 > from future semesters, and I wanted to share my experience because that
 > **assignment genuinely helped me discover my interest in control systems.**
-> 
+>
 > After taking your class, I joined \[a control systems lab\] over the summer.
 > There, I worked on autonomous vehicle systems, including PID controller tuning
 > and real-vehicle testing.
@@ -25,7 +54,7 @@ this, you have the following student's mildly edited testimonial to thank:
 > seeing how PID tuning affects the behavior of a real vehicle just a few months
 > later. I've attached a photo of our research vehicle at the testing site; in
 > case you'd be interested in seeing where that project eventually led me.
-> 
+>
 > Looking back, I feel that your portfolio project accomplished exactly what it
 > was intended to do for me: it encouraged me to explore something I was genuinely
 > interested in and helped shape the direction I now hope to pursue in graduate
@@ -35,7 +64,7 @@ this, you have the following student's mildly edited testimonial to thank:
 > It really made a difference for me.
 
 Hopefully, this also encourages you to complete the project honestly. I would
-rather not grade something that you have not written. It's genuinely 
+rather not grade something that you have not written. It's genuinely
 soul-crushing.
 
 ## Recommended Steps to Get Started

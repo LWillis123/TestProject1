@@ -18,9 +18,26 @@ the following form: YYYY.0M.0D.
 the component's behavior
 - Created WorkoutRoutineSecondary for implementing the enhanced methods using kernel methods
 - Implements equals, toString and hashCode what's required
--WorkoutRoutine1 with sequence
--implemented kernel and standard methods
--defined representation convention correspeodence
+- WorkoutRoutine1 with sequence
+- implemented kernel and standard methods
+- defined representation convention correspeodence
+- Completed kernel and secondary JUnit Tests
+- Created workout and workoutplanner use cases
+- completed project reflection questions
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### Removed
 
