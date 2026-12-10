@@ -15,7 +15,7 @@ import components.standard.Standard;
  *
  */
 
-public interface WorkoutRoutineKernal extends Standard<WorkoutRoutine> {
+public interface WorkoutRoutineKernel extends Standard<WorkoutRoutine> {
 
     /**
      * Returns total number of exercises in their workout routine.
@@ -23,7 +23,7 @@ public interface WorkoutRoutineKernal extends Standard<WorkoutRoutine> {
      *
      * @return the number of exercises
      *
-     * @ensures Length = |this.exercise|
+     * @ensures Length = |this.exercises|
      *
      *
      */
@@ -96,7 +96,9 @@ public interface WorkoutRoutineKernal extends Standard<WorkoutRoutine> {
      *            the removed exercise's position
      * @return the removed exercise
      * @updates this
-     * @requires this.currentPosition <= pos < |this.exercises|
+     * @requires this.currentPosition <= pos < |this.exercises| exercise is not
+     *           null or empty
+     *
      * @ensures removeExercise = #this.exercises[pos] the exercise at pos is
      *          removed but the order of the rest stay the same,
      *          this.currentPosition = #this.currentPosition

@@ -1,4 +1,5 @@
-public class WorkoutRoutineSecondary implements WorkoutRoutine {
+
+public abstract class WorkoutRoutineSecondary implements WorkoutRoutine {
 
     @Override
     public final void advance() {
@@ -8,11 +9,11 @@ public class WorkoutRoutineSecondary implements WorkoutRoutine {
         this.setPosition(this.currentPosition() + 1);
     }
 
-}
-
     @Override
     public final void previous() {
-        assert this.currentPosition > 0 : "Violation of: currenPosition > 0";
+        assert this.currentPosition() > 0 : "Violation of: currenPosition > 0";
+
+        this.setPosition(this.currentPosition() - 1);
     }
 
     @Override
@@ -22,26 +23,26 @@ public class WorkoutRoutineSecondary implements WorkoutRoutine {
     }
 
     @Override
-    public final void currentExercise() {
-        assert this.currenPosition() < this
+    public final String currentExercise() {
+        assert this.currentPosition() < this
                 .length() : "Violation of: currentPosition < length";
 
-        return this.exerciseAt(currentPosition());
+        return this.exerciseAt(this.currentPosition());
     }
 
     @Override
-    public final void isComplete() {
+    public final boolean isComplete() {
 
         return this.length() == this.currentPosition();
     }
 
     @Override
-    public final void remainingExercises() {
+    public final int remainingExercises() {
         return this.length() - this.currentPosition();
     }
 
     @Override
-    public final void swapExercises() {
+    public final void swapExercises(int pos1, int pos2) {
         assert pos1 >= this.currentPosition()
                 && pos1 < this.length() : "Violation of: valid pos1";
         assert pos2 >= this.currentPosition()
@@ -57,28 +58,53 @@ public class WorkoutRoutineSecondary implements WorkoutRoutine {
         this.addExercise(pos2, exercise1);
     }
 
-@Override
-public final void toString() {
-    StringBuilder result = new StringBuilder();
+    @Override
+    public final String toString() {
+        StringBuilder result = new StringBuilder();
 
-    result.append("Exercises: [")
+        result.append("Exercises: [");
 
-    for (int i = 0; i < this.length(); i++) {
-        result.append(this.exerciseAt(i));
+        for (int i = 0; i < this.length(); i++) {
+            result.append(this.exerciseAt(i));
 
-        if(i < this.length() - 1) {
-            result.append(", ");
+            if (i < this.length() - 1) {
+                result.append(", ");
+            }
         }
+
+        result.append("]");
+        result.append("\nCurrent place: ");
+        result.append(this.currentPosition());
+
+        return result.toString();
     }
 
-    result.append("]");
-    result.append("\nCurrent place: ")
-    result.append(this.currentPosition());
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equal = false;
 
+        if (obj instanceof WorkoutRoutine) {
+            WorkoutRoutine routine = (WorkoutRoutine) obj;
 
+            equal = this.length() == routine.length()
+                    && this.currentPosition() == routine.currentPosition();
 
-    return result.toString();
+            for (int i = 0; i < this.length() && equal; i++) {
+                equal = this.exerciseAt(i).equals(routine.exerciseAt(i));
+            }
+        }
+        return equal;
+
+    }
+
+    @Override
+    public final int hashCode() {
+        int hash = this.currentPosition();
+
+        for (int i = 0; i < this.length(); i++) {
+            hash += this.exerciseAt(i).hashCode();
+        }
+
+        return hash;
+    }
 }
-
-@Override
-public final void equals() {
